@@ -14,3 +14,4 @@ public class HealthController {
         return "<h1>The API is working ok!</h1>";
     }
 }
+
