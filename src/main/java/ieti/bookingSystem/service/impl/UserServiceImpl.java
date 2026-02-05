@@ -14,14 +14,12 @@ public class UserServiceImpl implements UserService {
 
     private final Map<String, User> usersMap = new HashMap<>();
 
-    // Create
     @Override
     public User createUser(User user) {
         usersMap.put(user.getId(), user);
         return user;
     }
 
-    // Read
     @Override
     public User getUserById(String id) {
         return usersMap.get(id);
@@ -32,7 +30,6 @@ public class UserServiceImpl implements UserService {
         return new ArrayList<>(usersMap.values());
     }
 
-    // Update
     @Override
     public User updateUser(String id, User user) {
         if (usersMap.containsKey(id)) {
@@ -43,7 +40,6 @@ public class UserServiceImpl implements UserService {
         return null;
     }
 
-    // Delete
     @Override
     public void deleteUser(String id) {
         usersMap.remove(id);
