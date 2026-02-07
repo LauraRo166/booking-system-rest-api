@@ -1,48 +1,52 @@
 package ieti.bookingSystem.service.impl;
 
 import ieti.bookingSystem.model.User;
+import ieti.bookingSystem.repository.UserRepository;
 import ieti.bookingSystem.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 @Service
 public class UserServiceImpl implements UserService {
 
-    private final Map<String, User> usersMap = new HashMap<>();
+    private final UserRepository userRepository;
+
+    @Autowired
+    public UserServiceImpl(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Override
     public User createUser(User user) {
-        usersMap.put(user.getId(), user);
-        return user;
+        return userRepository.save(user);
     }
 
     @Override
     public User getUserById(String id) {
-        return usersMap.get(id);
+        Optional<User> user = userRepository.findById(id);
+        return user.orElse(null);
     }
 
     @Override
     public List<User> getAllUsers() {
-        return new ArrayList<>(usersMap.values());
+        return userRepository.findAll();
     }
 
     @Override
     public User updateUser(String id, User user) {
-        if (usersMap.containsKey(id)) {
+        if (userRepository.existsById(id)) {
             user.setId(id);
-            usersMap.put(id, user);
-            return user;
+            return userRepository.save(user);
         }
         return null;
     }
 
     @Override
     public void deleteUser(String id) {
-        usersMap.remove(id);
+        userRepository.deleteById(id);
     }
 }
 
